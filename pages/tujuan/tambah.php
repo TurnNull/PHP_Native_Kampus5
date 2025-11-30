@@ -10,7 +10,7 @@
 
     if(isset($kirim)) {
         echo "Tujuan berhasil disimpan<br>";
-        header("Location: route.php?page=tujuan");
+        header("Location: index.php?page=tujuan");
     } else {
         echo "Tujuan gagal disimpan: ". mysqli_error($conn);
     }

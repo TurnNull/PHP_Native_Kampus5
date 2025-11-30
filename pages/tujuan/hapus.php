@@ -5,7 +5,7 @@
 
     if(isset($hasil)) {
         echo "Tujuan berhasil dihapus<br>";
-        echo "<a href='route.php?page=tujuan'>Lihat tujuan</a>";
+        echo "<a href='index.php?page=tujuan'>Lihat tujuan</a>";
     } else {
         echo "Tujuan gagal dihapus: ". mysqli_error($conn);
     }

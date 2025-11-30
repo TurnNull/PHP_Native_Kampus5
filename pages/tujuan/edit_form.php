@@ -6,7 +6,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form action="route.php?page=tujuan-update" method="POST">
+                <form action="index.php?page=tujuan-update" method="POST">
                     <input type="hidden" name="id_tujuan" id="edit_id_tujuan" value="<?= $data['id_tujuan'] ?>">
                 <div class="mb-3">
                     <label for="nama_tujuan" class="form-label">Nama Tujuan</label>

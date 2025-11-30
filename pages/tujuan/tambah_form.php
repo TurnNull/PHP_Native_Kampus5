@@ -3,11 +3,11 @@
     <div class="modal-dialog">
         <div class="modal-content">
         <div class="modal-header">
-            <h1 class="modal-title fs-5" id="modalLabel">Tambah Komentar</h1>
+            <h1 class="modal-title fs-5" id="modalLabel">Tambah Tujuan</h1>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-            <form action="route.php?page=tujuan-add" method="POST">
+            <form action="index.php?page=tujuan-add" method="POST">
                 <div class="mb-3">
                 <label for="nama_tujuan" class="form-label">Nama Tujuan</label>
                 <input type="text" class="form-control" id="nama_tujuan" name="nama_tujuan" required>

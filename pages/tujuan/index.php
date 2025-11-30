@@ -30,7 +30,7 @@
                                     data-id="<?= $data['id_tujuan'] ?>"
                                     data-tujuan="<?= htmlspecialchars($data['nama_tujuan'], ENT_QUOTES) ?>"
                                 >Edit</button> | 
-                            <a href="route.php?page=tujuan-delete&id_tujuan=<?= $data['id_tujuan'] ?>" 
+                            <a href="index.php?page=tujuan-delete&id_tujuan=<?= $data['id_tujuan'] ?>" 
                             onclick="return confirm('Yakin ingin menghapus tujuan ini?')">Hapus</a>
                         </td>
                     </tr>

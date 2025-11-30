@@ -36,15 +36,31 @@
                             <td class="table-data"><?= htmlspecialchars($data['nama_tujuan']) ?></td>
                             <td class="table-data"><?= $data['komentar'] ?></td>
                             <td class="table-data">
-                                <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalEditKomentar"
-                                    data-id="<?= $data['id_komentar'] ?>"
-                                    data-nim="<?= htmlspecialchars($data['nim'], ENT_QUOTES) ?>"
-                                    data-nama="<?= htmlspecialchars($data['nama'], ENT_QUOTES) ?>"
-                                    data-tujuan="<?= $data['id_tujuan'] ?>"
-                                    data-komentar="<?= htmlspecialchars($data['komentar'], ENT_QUOTES) ?>"
-                                >Edit</button> | 
-                                <a href="route.php?page=komentar-delete&id_komentar=<?= $data['id_komentar'] ?>" 
-                                onclick="return confirm('Yakin ingin menghapus komentar ini?')">Hapus</a>
+                                <?php if (is_logged_in() && current_role() === 'admin'): ?>
+                                    <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalEditKomentar"
+                                        data-id="<?= $data['id_komentar'] ?>"
+                                        data-nim="<?= htmlspecialchars($data['nim'], ENT_QUOTES) ?>"
+                                        data-nama="<?= htmlspecialchars($data['nama'], ENT_QUOTES) ?>"
+                                        data-tujuan="<?= $data['id_tujuan'] ?>"
+                                        data-komentar="<?= htmlspecialchars($data['komentar'], ENT_QUOTES) ?>"
+                                    >Edit</button> | 
+                                    <a href="index.php?page=komentar-delete&id_komentar=<?= $data['id_komentar'] ?>" onclick="return confirm('Yakin ingin menghapus komentar ini?')">Hapus</a>
+                                <?php elseif (is_logged_in() && current_role() === 'pegawai'): ?>
+                                    <?php $sessionUser = $_SESSION['user']['username'] ?? ''; ?>
+                                    <?php if ($sessionUser === $data['nim']): ?>
+                                        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalEditKomentar"
+                                            data-id="<?= $data['id_komentar'] ?>"
+                                            data-nim="<?= htmlspecialchars($data['nim'], ENT_QUOTES) ?>"
+                                            data-nama="<?= htmlspecialchars($data['nama'], ENT_QUOTES) ?>"
+                                            data-tujuan="<?= $data['id_tujuan'] ?>"
+                                            data-komentar="<?= htmlspecialchars($data['komentar'], ENT_QUOTES) ?>"
+                                        >Edit</button>
+                                    <?php else: ?>
+                                        <span>-</span>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    <span>-</span>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

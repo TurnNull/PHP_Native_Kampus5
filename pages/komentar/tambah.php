@@ -15,7 +15,7 @@
     if(isset($kirim)) {
         echo "Komentar berhasil disimpan<br>";
         // echo "<a href='../tampil_komentar.php'>Lihat komentar</a>";
-        header("Location: route.php?page=komentar");
+        header("Location: index.php?page=komentar");
         exit();
     } else {
         echo "Komentar gagal disimpan: ". mysqli_error($conn);
